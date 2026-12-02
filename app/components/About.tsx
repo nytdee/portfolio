@@ -39,7 +39,7 @@ export default function About() {
             <div className="rounded-2xl border border-black/10 bg-[#fafaf8] p-5">
               <p className="text-xs font-semibold uppercase tracking-widest text-[#8f6b2f]">Education</p>
               <p className="mt-2 font-semibold text-black">B.Tech in Civil Engineering</p>
-              <p className="text-sm">Dr. A.P.J. Abdul Kalam Technical University (AKTU) · 2020–2024</p>
+              <p className="text-sm">Dr. A.P.J. Abdul Kalam Technical University (AKTU) · 2020 to 2024</p>
             </div>
             <a
               href="https://docs.google.com/document/d/1O53K6AgyMrb01X0Pc5wThLpfcH0EFHEUyeifXSQBc0k/edit?usp=sharing"

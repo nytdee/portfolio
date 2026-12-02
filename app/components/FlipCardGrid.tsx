@@ -7,7 +7,7 @@ const experiences = [
   {
     company: "Yuvrit Ayurveda",
     role: "Founder's Office / Growth & Operations",
-    dates: "Oct 2025 – Aug 2026",
+    dates: "Oct 2025 to Aug 2026",
     color: "#b58b3d",
     bullets: [
       "Managed ₹20L+ in monthly advertising expenditure across Meta and Google Ads, refining targeting, messaging and creative.",
@@ -22,7 +22,7 @@ const experiences = [
   {
     company: "Fresh Prints",
     role: "Account Manager",
-    dates: "Jan 2025 – Oct 2025",
+    dates: "Jan 2025 to Oct 2025",
     color: "#4f91aa",
     bullets: [
       "Generated $30K+ in individual B2B revenue over eight months.",
@@ -35,7 +35,7 @@ const experiences = [
   {
     company: "Veza",
     role: "Marketing Strategist",
-    dates: "Sep 2024 – Dec 2024",
+    dates: "Sep 2024 to Dec 2024",
     color: "#b65d86",
     bullets: [
       "Worked across campaign strategy, audience research, brand communication and marketing execution.",
@@ -45,7 +45,7 @@ const experiences = [
   {
     company: "Ozdec",
     role: "Co-Founder",
-    dates: "Jan 2024 – Jun 2024",
+    dates: "Jan 2024 to Jun 2024",
     color: "#5d9b55",
     bullets: [
       "Co-founded an early-stage D2C venture, working on market validation, customer discovery and brand positioning.",

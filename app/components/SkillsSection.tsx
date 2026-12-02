@@ -115,7 +115,7 @@ function getCaseStudy(skill: SkillItem) {
 
 const CASE_STUDIES: Record<string, CaseStudy> = {
   "yuvrit-full-funnel": {
-    eyebrow: "Yuvrit Ayurveda · Growth & Paid Acquisition · Oct 2025 – Aug 2026",
+    eyebrow: "Yuvrit Ayurveda · Growth & Paid Acquisition · Oct 2025 to Aug 2026",
     title: "Improving Lead Quality and Lead-to-Sale Conversion",
     summary:
       "Improved the acquisition funnel for a premium clinic service by refining campaign targeting and messaging, then qualifying leads before sending them to WhatsApp and the sales team.",
@@ -154,7 +154,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     ],
   },
   "ozdec-awareness-and-segmentation": {
-    eyebrow: "Ozdec · Brand Positioning & Go-to-Market · Jan – Jun 2024",
+    eyebrow: "Ozdec · Brand Positioning & Go-to-Market · Jan to Jun 2024",
     title: "Brand Awareness and Audience Discovery",
     summary:
       "Worked on brand-awareness campaigns and survey-based market research to better understand audience concerns and identify potential segments.",
@@ -170,7 +170,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     ],
   },
   "fresh-prints-account-management": {
-    eyebrow: "Fresh Prints · B2B Sales & Account Management · Jan – Oct 2025",
+    eyebrow: "Fresh Prints · B2B Sales & Account Management · Jan to Oct 2025",
     title: "B2B Revenue and Account Execution",
     summary:
       "Managed B2B opportunities and customer accounts from qualification and follow-up through requirements coordination, order execution and client communication.",

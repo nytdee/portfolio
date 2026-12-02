@@ -97,7 +97,7 @@ function YuvritCaseStudy() {
         <div className="flex items-center gap-4 text-xs tracking-[0.2em] uppercase font-bold" style={{ color }}>
           <span>Founder&apos;s Office</span>
           <span className="w-1.5 h-1.5 rounded-full bg-current" />
-          <span>Oct 2025 – Aug 2026</span>
+          <span>Oct 2025 to Aug 2026</span>
         </div>
         <h3 className="text-5xl md:text-7xl font-bold tracking-tight text-white/95" style={{ fontFamily: "var(--font-display)" }}>
           Yuvrit Ayurveda
@@ -106,7 +106,7 @@ function YuvritCaseStudy() {
           "The system that fixed acquisition, not just the ads."
         </blockquote>
         <p className="text-lg md:text-2xl text-white/60 leading-relaxed max-w-3xl">
-          Ran growth end-to-end — paid media, offline, and the full lead-to-sale pipeline — and built the infrastructure that made all three visible and fast.
+          Managed paid media, offline acquisition and the lead-to-sale pipeline, then built the infrastructure to improve visibility and execution.
         </p>
       </div>
 
@@ -119,7 +119,7 @@ function YuvritCaseStudy() {
               01 / Fixing the Ads
             </h4>
             <p className="text-lg text-white/70 leading-relaxed mb-6">
-              The instinct when ads underperform is to touch targeting or budget first. I went through the entire customer journey and found the real issue upstream of both: people weren't relating to the creatives — the images didn't reflect who was actually looking at them.
+              The instinct when ads underperform is to touch targeting or budget first. I went through the entire customer journey and found the real issue upstream of both: people weren't relating to the creatives because the images did not reflect the intended audience.
             </p>
             <p className="text-lg text-white/70 leading-relaxed">
               Fixed the creative before touching anything else. Redesigned the lead handoff: OTP-verified WhatsApp form, followed by qualifying questions that sorted the lead by intent before a salesperson ever saw them. Sales stopped opening conversations cold.
@@ -165,7 +165,7 @@ function YuvritCaseStudy() {
             03 / Building the CRM, from the sales floor up
           </h4>
           <p className="text-xl text-white/80 leading-relaxed mb-6 font-medium">
-            Leads lived in Excel — no single source of truth, no consistent distribution, no way to tell a hot lead from a dead one at a glance.
+            Leads lived in Excel without a shared source of truth, consistent distribution or a reliable way to prioritise follow-ups.
           </p>
           <p className="text-lg text-white/60 leading-relaxed">
             Spent a few months doing sales personally before architecting anything, to hear firsthand where people hesitated, went quiet, or came back. Built on Zoho Bigin, mapping Yuvrit's real customer lifecycle into pipeline logic rather than a generic template.
@@ -230,7 +230,7 @@ function OzdecCaseStudy() {
           <div className="flex items-center gap-4 text-xs tracking-[0.2em] uppercase font-bold" style={{ color }}>
             <span>Co-Founder</span>
             <span className="w-1.5 h-1.5 rounded-full bg-current" />
-            <span>Jan – Jun 2024</span>
+            <span>Jan to Jun 2024</span>
           </div>
           <h3 className="text-4xl md:text-6xl font-bold tracking-tight text-white/95" style={{ fontFamily: "var(--font-display)" }}>
             Ozdec
@@ -245,7 +245,7 @@ function OzdecCaseStudy() {
               Started from a personal problem, not a market gap: too many emails to get through daily, no way to tell a good one from noise, important emails quietly buried. That frustration was the actual product brief.
             </p>
             <p className="text-lg text-white/60 leading-relaxed">
-              No existing demand to slot into — the hard part wasn't building the product, it was that nobody was looking for it. Validated before positioning: circulated forms broadly to find who actually lived in their inbox daily and felt the pain.
+              There was no established demand. The challenge was to validate customer interest before building the product. Validated before positioning: circulated forms broadly to find who actually lived in their inbox daily and felt the pain.
             </p>
             <p className="text-lg text-white/60 leading-relaxed">
               Ran competitor teardowns on 50+ brands to find the lane nobody else occupied, then built messaging and identity around that gap.
@@ -294,19 +294,19 @@ function VezaCaseStudy() {
         <div className="flex items-center gap-4 text-xs tracking-[0.2em] uppercase font-bold" style={{ color }}>
           <span>Marketing Strategist</span>
           <span className="w-1.5 h-1.5 rounded-full bg-current" />
-          <span>Sep – Dec 2024</span>
+          <span>Sep to Dec 2024</span>
         </div>
         <h3 className="text-4xl md:text-6xl font-bold tracking-tight text-white/95" style={{ fontFamily: "var(--font-display)" }}>
           Veza
         </h3>
         <blockquote className="text-xl md:text-3xl leading-snug font-medium text-white/90 mt-4 mb-6 border-l-4 pl-6" style={{ borderColor: color }}>
-          "Selling a ₹60–70K product means selling a feeling, not a lead form."
+          "Selling a ₹60K to ₹70K product means selling a feeling, not a lead form."
         </blockquote>
         <p className="text-lg text-white/60 leading-relaxed mb-4">
-          A client with a ₹60,000–70,000 AOV had almost no marketing presence — no PR mentions, inconsistent Instagram, and ads that had been running as plain lead-gen with no story behind them.
+          A client with a ₹60,000 to ₹70,000 AOV had almost no marketing presence, with no PR mentions, inconsistent Instagram activity and lead-generation ads that lacked a compelling story.
         </p>
         <p className="text-lg text-white/60 leading-relaxed">
-          At that price point, a lead-gen ad doesn't work — nobody spends that much off a scroll-stopping offer. The ask has to come after the feeling, not before it. Restructured their Instagram, reworked existing footage into smoother video, and rebuilt the ads around the product's story. Let someone see what it's made of and imagine having it, then make the ask.
+          At that price point, a lead-generation ad alone is unlikely to persuade buyers. The ask has to come after the feeling, not before it. Restructured their Instagram, reworked existing footage into smoother video, and rebuilt the ads around the product's story. Let someone see what it's made of and imagine having it, then make the ask.
         </p>
       </div>
 
@@ -314,8 +314,8 @@ function VezaCaseStudy() {
         <div className="p-10 rounded-[40px] border flex flex-col gap-10" style={{ borderColor: `${color}20`, background: `linear-gradient(to bottom, ${color}08 0%, transparent 100%)` }}>
           {[
             { v: "5+", l: "Clients on agency roster" },
-            { v: "₹60–70K", l: "High-ticket AOV positioned via story" },
-            { v: "Sep–Dec 2024", l: "Campaign strategy & execution" },
+            { v: "₹60K to ₹70K", l: "High-ticket AOV positioned via story" },
+            { v: "Sep to Dec 2024", l: "Campaign strategy & execution" },
           ].map(s => (
             <div key={s.l} className="text-center">
               <div className="text-5xl font-bold mb-3 text-white/95" style={{ fontFamily: "var(--font-display)" }}>{s.v}</div>
@@ -351,7 +351,7 @@ function FreshPrintsCaseStudy() {
         <span className="w-1.5 h-1.5 rounded-full bg-current" />
         <span>New York (Remote)</span>
         <span className="w-1.5 h-1.5 rounded-full bg-current" />
-        <span>Jan – Oct 2025</span>
+        <span>Jan to Oct 2025</span>
       </div>
       
       <h3 className="text-5xl md:text-7xl font-bold tracking-tight text-white/95 mb-10" style={{ fontFamily: "var(--font-display)" }}>
@@ -363,7 +363,7 @@ function FreshPrintsCaseStudy() {
       </blockquote>
       
       <p className="text-xl text-white/60 leading-relaxed max-w-3xl mx-auto mb-16">
-        Wanted to understand buyer psychology directly, not just theorize about it. Qualified hard on real buying signals instead of chasing every lead evenly. Researched upcoming events to time outreach, revived written-off accounts, and closed warm prospects. Managed enterprise accounts — Harvard Business School, Columbia University, Amazon, Smirnoff.
+        Wanted to understand buyer psychology directly, not just theorize about it. Qualified hard on real buying signals instead of chasing every lead evenly. Researched upcoming events to time outreach, revived written-off accounts, and closed warm prospects. Worked with accounts including Harvard Business School, Columbia University, Amazon and Smirnoff.
       </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 w-full max-w-4xl pt-16 border-t" style={{ borderColor: "var(--border)" }}>
