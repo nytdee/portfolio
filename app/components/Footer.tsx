@@ -20,8 +20,8 @@ export default function Footer() {
           <h2 className="mx-auto mt-4 max-w-2xl text-4xl font-semibold tracking-tight text-black sm:text-5xl md:text-6xl">
             Let&apos;s build something that <span className="text-[#b58b3d]">moves the business forward.</span>
           </h2>
-          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-black/60">Exploring Founder&apos;s Office, GTM, revenue operations, business operations and strategic growth roles. Based in India · Open to relocation and remote work · Available immediately.</p>
-          <a href="mailto:deepanshup133@gmail.com" className="mt-8 inline-flex items-center border-b border-black/20 pb-2 text-base text-black transition-colors hover:border-[#b58b3d] hover:text-[#8f6b2f]">
+          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-black/60">Exploring Founder&apos;s Office, GTM, revenue operations, business operations and strategic growth roles. I am based in India, open to relocation or remote work, and available to start immediately.</p>
+          <a href="mailto:deepanshup133@gmail.com" className="mt-8 inline-flex items-center border-b border-black/20 pb-2 break-all text-base text-black transition-colors hover:border-[#b58b3d] hover:text-[#8f6b2f]">
             deepanshup133@gmail.com ↗
           </a>
           <div className="mt-5">

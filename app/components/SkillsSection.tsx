@@ -257,7 +257,7 @@ export default function SkillsSection() {
           </p>
         </motion.header>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3 xl:gap-7">
           {SKILLS_DATA.map((skill, index) => (
             <motion.button
               key={skill.id}
@@ -285,6 +285,22 @@ export default function SkillsSection() {
               </span>
             </motion.button>
           ))}
+        </div>
+        <div className="mt-12 rounded-3xl border border-black/10 bg-[#fafaf8] p-6 sm:p-9">
+          <h3 className="text-lg font-semibold tracking-tight">Tools and technology</h3>
+          <div className="mt-5 grid gap-6 md:grid-cols-2">
+            {[
+              { title: "Professional tools", tools: ["Salesforce", "Zoho Bigin", "Meta Ads", "Google Ads", "GA4", "Excel", "Google Sheets", "Runo"] },
+              { title: "AI-assisted personal projects", tools: ["Next.js", "React", "TypeScript", "Python", "Meta Graph API", "GitHub", "Vercel"] },
+            ].map(group => (
+              <div key={group.title}>
+                <p className="mb-3 text-sm font-medium text-black/65">{group.title}</p>
+                <div className="flex flex-wrap gap-2">
+                  {group.tools.map(tool => <span key={tool} className="rounded-full border border-black/10 bg-white px-3 py-2 text-xs text-black/75">{tool}</span>)}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -337,7 +353,7 @@ function CaseStudyModal({ skill, onClose, onSelect }: { skill: SkillItem; onClos
         <div className="case-modal-bar">
           <div className="flex min-w-0 items-center gap-3">
             <span className="case-dot" style={{ background: skill.color }} />
-            <span className="truncate">Case study / {skill.caseStudyLabel}</span>
+            <span className="min-w-0 break-words">Case study / {skill.caseStudyLabel}</span>
           </div>
           <button ref={closeRef} type="button" onClick={onClose} className="case-close" aria-label="Close case study">×</button>
         </div>
@@ -376,7 +392,7 @@ function CaseStudyModal({ skill, onClose, onSelect }: { skill: SkillItem; onClos
             </div>
             <div className="case-panel">
               <p className="case-label">Reported outcomes</p>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2">
                 {study.outcomes.map((outcome) => (
                   <div key={outcome.label}>
                     <p className="case-outcome" style={{ color: skill.color }}>{outcome.value}</p>

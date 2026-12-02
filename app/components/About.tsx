@@ -35,10 +35,10 @@ export default function About() {
             <p>
               What excites me most is ownership: understanding an ambiguous problem, identifying bottlenecks and building a solution that produces measurable results. I enjoy working across strategy, technology and execution, especially where there is something meaningful to build or improve.
             </p>
-            <p>Outside work, I enjoy exploring AI tools, reading about businesses, basketball, coffee and slow jazz.</p>
+            <p>Outside work, I enjoy exploring AI tools, reading about businesses, playing basketball and listening to slow jazz over a good cup of coffee.</p>
             <div className="rounded-2xl border border-black/10 bg-[#fafaf8] p-5">
               <p className="text-xs font-semibold uppercase tracking-widest text-[#8f6b2f]">Education</p>
-              <p className="mt-2 font-semibold text-black">B.Tech — Civil Engineering</p>
+              <p className="mt-2 font-semibold text-black">B.Tech in Civil Engineering</p>
               <p className="text-sm">Dr. A.P.J. Abdul Kalam Technical University (AKTU) · 2020–2024</p>
             </div>
             <a

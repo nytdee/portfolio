@@ -13,7 +13,7 @@ const projects = [
     eyebrow: "Paid Media · Decision Intelligence",
     status: "Live demo",
     description:
-      "A Meta Ads dashboard that surfaces underperforming campaigns, enforces budget guardrails (CPL ceiling, CTR floor), and breaks down lead sources — to help teams review spending and creative fatigue. The original workflow reduced weekly reporting from three hours to 15 minutes; the public demo uses sample data.",
+      "A dashboard for identifying underperforming campaigns, monitoring budget guardrails and analysing lead sources. The original workflow reduced weekly reporting from three hours to 15 minutes. The public demo uses sample data.",
     metric: "Budget guardrails · Lead-source attribution · Fatigue alerts",
   },
   {
@@ -24,7 +24,7 @@ const projects = [
     eyebrow: "Leadership · Operating Layer",
     status: "Prototype",
     description:
-      "An executive decision-intelligence layer that consolidates what needs a leader's attention — decisions waiting, critical risks, blocked and at-risk items — so leadership acts on signal instead of noise.",
+      "A leadership dashboard that brings pending decisions, operational risks and blocked initiatives into one place. It helps executives prioritise issues that require their attention.",
     metric: "Attention scoring · Risk tracking · Org pulse",
   },
   {
@@ -35,7 +35,7 @@ const projects = [
     eyebrow: "Reviews · Voice of Customer",
     status: "Prototype",
     description:
-      "A review-intelligence tool that turns raw customer feedback into actionable insight — surfacing themes, sentiment, and discovery signals from voice-of-customer data with an AI analyst layer.",
+      "An AI-assisted tool that analyses customer reviews, identifies recurring themes and tracks sentiment. It helps teams discover customer pain points and prioritise improvements.",
     metric: "Sentiment analysis · Theme detection · Review discovery",
   },
 ];
@@ -60,11 +60,11 @@ export default function ProjectsSection() {
           <p className="section-eyebrow">Selected Projects</p>
           <h2 className="section-title">Systems I&apos;ve built.</h2>
           <p className="section-lead">
-            AI-assisted systems and prototypes built to solve specific business decisions — from ad spend to leadership attention and customer feedback.
+            AI-assisted systems and prototypes designed to improve decisions about advertising spend, leadership priorities and customer feedback.
           </p>
         </motion.header>
 
-        <div className="grid grid-cols-1 gap-5 sm:gap-6 lg:gap-8 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3 xl:gap-8">
           {projects.map((project, index) => (
             <motion.a
               key={project.title}
@@ -76,11 +76,11 @@ export default function ProjectsSection() {
               transition={{ duration: 0.55, delay: index * 0.06 }}
               className="flex flex-col h-full group border border-black/[0.08] bg-white rounded-[22px] overflow-hidden transition-all duration-300 hover:border-black/[0.18] hover:shadow-[0_20px_50px_rgba(0,0,0,0.06)]"
             >
-              <div className="relative h-[200px] sm:h-[220px] md:h-[260px] overflow-hidden bg-[#f5f5f2]">
+              <div className="relative aspect-[16/10] overflow-hidden bg-[#f5f5f2]">
                 <Image
                   src={project.image}
                   alt={`${project.title} screenshot`}
-                  className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                  className="absolute inset-0 w-full h-full object-contain object-center group-hover:scale-[1.025] transition-transform duration-700"
                   width={800}
                   height={450}
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -94,19 +94,19 @@ export default function ProjectsSection() {
                 </div>
               </div>
 
-              <div className="px-5 sm:px-6 pt-5 pb-6 flex flex-col gap-3">
+              <div className="flex flex-1 flex-col gap-4 p-6 sm:p-7">
                 <div className="flex items-center gap-2 text-[10px] font-bold tracking-[0.22em] uppercase" style={{ color: project.color }}>
                   {project.eyebrow}
                 </div>
                 <h3 className="text-xl sm:text-2xl font-bold tracking-tight leading-tight text-[#151515]">{project.title}</h3>
-                <p className="text-sm leading-relaxed text-[#555] ">
+                <p className="text-[15px] leading-relaxed text-[#555]">
                   {project.description}
                 </p>
-                <div className="mt-auto pt-4 border-t border-black/[0.06] flex items-center justify-between">
-                  <span className="text-[10px] font-bold tracking-wider text-[#151515]" style={{ fontFamily: "var(--font-display)" }}>
+                <div className="mt-auto flex flex-wrap items-start justify-between gap-3 border-t border-black/10 pt-5">
+                  <span className="min-w-0 text-xs font-medium leading-relaxed text-[#555]" style={{ fontFamily: "var(--font-display)" }}>
                     {project.metric}
                   </span>
-                  <span className="text-[#b58b3d] text-[10px] font-bold tracking-wider">
+                  <span className="shrink-0 text-[#8f6b2f] text-xs font-semibold">
                     Explore ↗
                   </span>
                 </div>

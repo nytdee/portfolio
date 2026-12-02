@@ -16,8 +16,8 @@ export default function Navbar() {
 
   const navLinks = [
     { label: "Work", href: "#work-experience" },
+    { label: "Case studies", href: "#skills-section" },
     { label: "Projects", href: "#projects" },
-    { label: "Skills", href: "#skills-section" },
     { label: "About", href: "#about-section" },
     { label: "Contact", href: "#contact-section" },
     {
@@ -27,7 +27,7 @@ export default function Navbar() {
     },
   ];
 
-  const textClass = scrolled
+  const textClass = scrolled || menuOpen
     ? "text-black/65 hover:text-black"
     : "text-white/75 hover:text-white";
 
@@ -39,24 +39,24 @@ export default function Navbar() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.5, duration: 0.8 }}
         className={`fixed left-0 right-0 top-0 z-50 border-b transition-all duration-500 ${
-          scrolled
-            ? "border-black/[0.06] bg-white/40 py-4 shadow-[0_8px_32px_rgba(0,0,0,0.06)] backdrop-blur-sm backdrop-saturate-150 rounded-full m-4"
-            : "border-transparent bg-transparent py-6 sm:py-8"
+          scrolled || menuOpen
+            ? "border-black/10 bg-white/95 py-4 shadow-sm backdrop-blur-md"
+            : "border-white/10 bg-black/20 py-5 backdrop-blur-sm"
         }`}
       >
-        <div className="mx-auto flex w-full max-w-[1720px] items-center justify-between px-6 sm:px-10 lg:px-14">
+        <div className="mx-auto flex w-full max-w-[1720px] items-center justify-between px-5 sm:px-8 lg:px-12">
           <a
             href="#"
             onClick={(event) => {
               event.preventDefault();
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className={`text-2xl font-bold tracking-tight ${scrolled ? "text-black" : "text-white"}`}
+            className={`text-xl sm:text-2xl font-bold tracking-tight ${scrolled || menuOpen ? "text-black" : "text-white"}`}
           >
-            Deepanshu<span className="text-[#c8a86e]">.</span>
+            Deepanshu Pandey<span className="text-[#c8a86e]">.</span>
           </a>
 
-          <div className="hidden items-center gap-8 sm:flex lg:gap-12">
+          <div className="hidden items-center gap-6 lg:flex xl:gap-9">
             {navLinks.map((link) => (
               <a
                 key={link.label}
@@ -73,15 +73,17 @@ export default function Navbar() {
 
           <button
             type="button"
-            className="relative flex h-10 w-10 flex-col items-end justify-center gap-1.5 sm:hidden"
+            className="relative flex h-10 w-10 flex-col items-end justify-center gap-1.5 lg:hidden"
             onClick={() => setMenuOpen((open) => !open)}
-            aria-label="Toggle menu"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
           >
             <span
-              className={`h-px w-7 ${scrolled ? "bg-black" : "bg-white"}`}
+              className={`h-px w-7 ${scrolled || menuOpen ? "bg-black" : "bg-white"}`}
             />
             <span
-              className={`h-px w-5 ${scrolled ? "bg-black" : "bg-white"}`}
+              className={`h-px w-5 ${scrolled || menuOpen ? "bg-black" : "bg-white"}`}
             />
           </button>
         </div>
@@ -93,7 +95,8 @@ export default function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-8 bg-white p-8 sm:hidden"
+            id="mobile-menu"
+            className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-6 overflow-y-auto bg-white px-6 pb-8 pt-24 lg:hidden"
           >
             {navLinks.map((link, index) => (
               <motion.a

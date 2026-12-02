@@ -15,7 +15,7 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Deepanshu Pandey — Growth, GTM, Revenue & Strategy",
+  title: "Deepanshu Pandey: Growth, GTM, Revenue & Strategy",
   description:
     "Cross-functional business operator with experience across Founder’s Office, go-to-market, revenue operations, B2B sales, growth strategy and AI-assisted business systems.",
   keywords: [
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Deepanshu Pandey" }],
   openGraph: {
-    title: "Deepanshu Pandey — Growth, GTM, Revenue & Strategy",
+    title: "Deepanshu Pandey: Growth, GTM, Revenue & Strategy",
     description:
       "I turn business problems into measurable outcomes across strategy, sales, growth and operations.",
     type: "website",

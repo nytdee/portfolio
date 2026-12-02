@@ -71,11 +71,11 @@ export default function FlipCardGrid() {
           <p className="section-eyebrow">Experience</p>
           <h2 className="section-title">Where I&apos;ve done the work.</h2>
           <p className="section-lead">
-            Commercial ownership, cross-functional execution and the outcomes behind my work.
+            My experience spans growth, revenue operations, B2B sales and cross-functional business execution.
           </p>
         </motion.header>
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-7">
           {experiences.map((experience, index) => (
             <motion.article
               key={experience.company}
@@ -85,7 +85,7 @@ export default function FlipCardGrid() {
               className="experience-card"
               style={{ "--experience-color": experience.color } as React.CSSProperties}
             >
-              <div className="flex items-start justify-between gap-5">
+              <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <p className="experience-role">{experience.role}</p>
                   <h3 className="experience-company">{experience.company}</h3>
