@@ -5,58 +5,40 @@ const projects = [
     title: "Meta Ads Intelligence",
     url: "https://meta-dashboard-mu-drab.vercel.app/",
     image: "/projects/meta-ads-intelligence.png",
-    color: "#5b4b7a",
-    eyebrow: "Paid Media · Decision Intelligence",
-    status: "Live demo",
-    description:
-      "A dashboard for identifying underperforming campaigns, monitoring budget guardrails and analysing lead sources. The original workflow reduced weekly reporting from three hours to 15 minutes. The public demo uses sample data.",
-    metric: "Budget guardrails · Lead-source attribution · Fatigue alerts",
+    status: "Live demo · sample data",
+    description: "Compare campaign performance by week, flag ads that are losing efficiency and spot where spend exceeds budget.",
   },
   {
     title: "Executive Pulse",
     url: "https://executive-pulse-phi.vercel.app/",
     image: "/projects/executive-pulse.png",
-    color: "#4b5563",
-    eyebrow: "Leadership · Operating Layer",
     status: "Prototype",
-    description:
-      "A leadership dashboard that brings pending decisions, operational risks and blocked initiatives into one place. It helps executives prioritise issues that require their attention.",
-    metric: "Attention scoring · Risk tracking · Org pulse",
+    description: "A dashboard for leadership teams to see which decisions are pending, what’s blocking work and where risks need attention.",
   },
   {
     title: "Voice of Customer Radar",
     url: "https://voice-of-customer-radar.vercel.app/",
     image: "/projects/voc-radar.png",
-    color: "#15803d",
-    eyebrow: "Reviews · Voice of Customer",
     status: "Prototype",
-    description:
-      "An AI-assisted tool that analyses customer reviews, identifies recurring themes and tracks sentiment. It helps teams discover customer pain points and prioritise improvements.",
-    metric: "Sentiment analysis · Theme detection · Review discovery",
+    description: "An AI-assisted review tool that groups recurring customer complaints and tracks sentiment so teams can see what to investigate.",
   },
 ];
 
 export default function ProjectsSection() {
   return (
-    <section id="projects" className="editorial-section projects-section">
+    <section id="projects" className="portfolio-section" aria-labelledby="projects-heading">
       <div className="section-shell">
-        <div className="section-heading">
-          <p className="section-eyebrow">04 / Projects</p>
-          <h2>Things I&apos;ve built.</h2>
-          <p className="section-description">Personal experiments in applying technology to commercial and operational problems.</p>
-        </div>
-        <div className="project-index">
-          {projects.map((project, index) => (
-            <article key={project.title} className="project-entry">
-              <a href={project.url} target="_blank" rel="noopener noreferrer" className="project-image" aria-label={"Explore " + project.title}>
-                <Image src={project.image} alt={project.title + " interface"} width={800} height={450} sizes="(max-width: 760px) 100vw, 55vw" />
-              </a>
-              <div className="project-detail">
-                <p className="project-meta">0{index + 1} / {project.status}</p>
-                <h3><a href={project.url} target="_blank" rel="noopener noreferrer">{project.title}</a></h3>
-                <p>{project.description}</p>
-                <p className="project-features">{project.metric}</p>
-                <a className="text-link" href={project.url} target="_blank" rel="noopener noreferrer">Explore project <span aria-hidden="true">↗</span></a>
+        <h2 id="projects-heading" className="section-title">Projects</h2>
+        <div className="project-grid">
+          {projects.map(({ title, url, image, status, description }) => (
+            <article className="project-card" key={title}>
+              <div className="project-image">
+                <Image src={image} alt="" fill sizes="(max-width: 740px) 100vw, (max-width: 999px) 50vw, 390px" />
+              </div>
+              <div className="project-copy">
+                <p className="project-status">{status}</p>
+                <h3><a href={url} target="_blank" rel="noopener noreferrer">{title} <span aria-hidden="true">↗</span></a></h3>
+                <p>{description}</p>
               </div>
             </article>
           ))}

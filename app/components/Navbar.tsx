@@ -1,33 +1,46 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useRef, useState } from "react";
+
 const links = [
   { label: "Experience", href: "#work-experience" },
   { label: "Case studies", href: "#skills-section" },
   { label: "Projects", href: "#projects" },
   { label: "About", href: "#about-section" },
   { label: "Contact", href: "#contact-section" },
+  {
+    label: "Résumé",
+    href: "https://docs.google.com/document/d/1O53K6AgyMrb01X0Pc5wThLpfcH0EFHEUyeifXSQBc0k/edit?usp=sharing",
+    external: true,
+  },
 ];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  useEffect(() => {
-    const handleKey = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
-    window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
-  }, []);
+  const toggle = useRef<HTMLButtonElement>(null);
+
   return (
-    <header className="site-header">
+    <header className="site-header" onKeyDown={(event) => {
+      if (event.key === "Escape" && open) {
+        setOpen(false);
+        toggle.current?.focus();
+      }
+    }}>
       <nav className="section-shell site-nav" aria-label="Main navigation">
-        <a href="#hero-section" className="wordmark" onClick={() => setOpen(false)}>Deepanshu<span> Pandey</span><i>.</i></a>
-        <div className="desktop-nav">
-          {links.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}
+        <a href="#hero-section" className="wordmark" onClick={() => setOpen(false)}>
+          Deepanshu Pandey<span aria-hidden="true">.</span>
+        </a>
+        <button ref={toggle} type="button" className="menu-toggle" aria-expanded={open} aria-controls="navigation-links" onClick={() => setOpen((isOpen) => !isOpen)}>
+          {open ? "Close" : "Menu"}
+        </button>
+        <div className="nav-links" id="navigation-links" data-open={open}>
+          {links.map(({ href, label, external }) => (
+            <a key={href} href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined} onClick={() => setOpen(false)}>
+              {label}{external && <span aria-hidden="true"> ↗</span>}
+            </a>
+          ))}
         </div>
-        <button type="button" className="menu-toggle" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>{open ? "Close" : "Menu"} <span aria-hidden="true">{open ? "×" : "+"}</span></button>
       </nav>
-      {open && <nav id="mobile-menu" className="mobile-nav section-shell" aria-label="Mobile navigation">
-        {links.map(link => <a key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label} <span aria-hidden="true">↗</span></a>)}
-      </nav>}
     </header>
   );
 }

@@ -14,43 +14,27 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
+const title = "Deepanshu Pandey | Growth, Sales & Operations";
+const description = "Portfolio of Deepanshu Pandey. Selected work in customer acquisition, B2B sales, CRM implementation and business operations.";
+
 export const metadata: Metadata = {
-  title: "Deepanshu Pandey: Growth, GTM, Revenue & Strategy",
-  description:
-    "Cross-functional business operator with experience across Founder’s Office, go-to-market, revenue operations, B2B sales, growth strategy and AI-assisted business systems.",
-  keywords: [
-    "growth",
-    "revenue",
-    "operations",
-    "paid acquisition",
-    "CRM",
-    "lead management",
-    "reporting",
-    "portfolio",
-    "Deepanshu Pandey",
-    "account manager",
-    "digital marketing",
-  ],
+  metadataBase: new URL("https://deepanshu-portfolio-one.vercel.app"),
+  title,
+  description,
   authors: [{ name: "Deepanshu Pandey" }],
   openGraph: {
-    title: "Deepanshu Pandey: Growth, GTM, Revenue & Strategy",
-    description:
-      "I turn business problems into measurable outcomes across strategy, sales, growth and operations.",
+    title,
+    description,
     type: "website",
   },
 };
 
 export default function RootLayout({
   children,
-}: {
-  children: React.ReactNode;
-}) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} antialiased`}
-    >
-      <body className="grain-overlay">{children}</body>
+    <html lang="en" className={inter.variable + " " + spaceGrotesk.variable + " antialiased"}>
+      <body>{children}</body>
     </html>
   );
 }

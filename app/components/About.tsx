@@ -1,20 +1,20 @@
 export default function About() {
   return (
-    <section id="about-section" className="editorial-section">
+    <section id="about-section" className="portfolio-section portfolio-section-tonal" aria-labelledby="about-heading">
       <div className="section-shell about-layout">
         <div>
-          <p className="section-eyebrow">05 / About</p>
-          <h2>Curious by nature.<br />A builder by choice.</h2>
+          <h2 id="about-heading" className="section-title">About</h2>
+          <p>I studied civil engineering and co-founded a venture in college. Since then I’ve worked on both sides of the sale, finding customers and building the processes teams use to follow through. Outside work, I play basketball and listen to slow jazz.</p>
+          <h3>Education</h3>
+          <p>B.Tech in Civil Engineering<br />Dr. A.P.J. Abdul Kalam Technical University, 2020 to 2024</p>
         </div>
-        <div className="about-copy">
-          <p>I studied civil engineering, but became fascinated by how businesses acquire customers, generate revenue and scale. That curiosity led me to entrepreneurship, marketing, B2B sales and the Founder&apos;s Office of a healthcare startup.</p>
-          <p>What excites me most is ownership: understanding an ambiguous problem, identifying bottlenecks and building a solution that produces measurable results. I enjoy working across strategy, technology and execution, especially where there is something meaningful to build or improve.</p>
-          <p>Outside work, I enjoy exploring AI tools, reading about businesses, playing basketball and listening to slow jazz over a good cup of coffee.</p>
-          <div className="education-line">
-            <p className="section-eyebrow">Education</p>
-            <h3>B.Tech in Civil Engineering</h3>
-            <p>Dr. A.P.J. Abdul Kalam Technical University (AKTU), 2020 to 2024.</p>
-          </div>
+        <div className="tools">
+          <h3>Tools I’ve used</h3>
+          <dl>
+            <div><dt>Acquisition</dt><dd>Meta Ads, Google Ads, GA4, Google Tag Manager</dd></div>
+            <div><dt>Sales & CRM</dt><dd>Zoho Bigin configuration, Salesforce opportunity management, Runo call tracking</dd></div>
+            <div><dt>Reporting</dt><dd>Excel, Google Sheets, Python and API integrations</dd></div>
+          </dl>
         </div>
       </div>
     </section>
