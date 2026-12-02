@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 
 const BRAND_COLORS = {
   yuvrit: "#b58b3d",
@@ -220,98 +220,51 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
 };
 
 export default function SkillsSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const isInView = useInView(sectionRef, { once: true, margin: "-80px" });
   const [activeId, setActiveId] = useState<string | null>(null);
-
   useEffect(() => {
     if (!activeId) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = previous;
-    };
+    const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") setActiveId(null); };
+    window.addEventListener("keydown", onKeyDown);
+    return () => { document.body.style.overflow = previous; window.removeEventListener("keydown", onKeyDown); };
   }, [activeId]);
 
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setActiveId(null);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
-
   return (
-    <section ref={sectionRef} id="skills-section" className="relative w-full bg-white py-24 sm:py-28 md:py-32">
+    <section id="skills-section" className="editorial-section case-section">
       <div className="section-shell">
-        <motion.header
-          initial={{ opacity: 0, y: 24 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
-          className="mx-auto mb-12 max-w-3xl text-center sm:mb-14"
-        >
-          <p className="section-eyebrow">Capabilities & Case Studies</p>
-          <h2 className="section-title">How I solve business problems.</h2>
-          <p className="section-lead">
-            Explore the problems, decisions, actions and outcomes behind my work. Select any capability to open its case study.
-          </p>
-        </motion.header>
-
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3 xl:gap-7">
+        <div className="section-heading">
+          <p className="section-eyebrow">03 / Case studies</p>
+          <h2>How I approach problems.</h2>
+          <p className="section-description">Open any case study to see the challenge, my approach and the reported outcomes.</p>
+        </div>
+        <div className="case-index">
           {SKILLS_DATA.map((skill, index) => (
-            <motion.button
-              key={skill.id}
-              type="button"
-              onClick={() => setActiveId(skill.id)}
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: index * 0.06 }}
-              className="skill-placard group text-left"
-              style={{ "--skill-color": skill.color } as React.CSSProperties}
-            >
-              <span className="skill-placard-top">
-                <span className="skill-category">{skill.category}</span>
-                <span className="skill-open">View case study ↗</span>
+            <button key={skill.id} type="button" className="case-entry" onClick={() => setActiveId(skill.id)} aria-haspopup="dialog">
+              <span className="entry-number">0{index + 1}</span>
+              <span className="case-entry-main">
+                <span className="case-entry-title">{skill.title}</span>
+                <span className="case-entry-description">{skill.shortDesc}</span>
               </span>
-              <span className="skill-name">{skill.title}</span>
-              <span className="skill-description">{skill.shortDesc}</span>
-              <span className="skill-placard-bottom">
-                <span className="skill-tools">
-                  {skill.tools.slice(0, 3).map((tool) => (
-                    <span key={tool} className="skill-tag">{tool}</span>
-                  ))}
-                </span>
-                <span className="skill-metric">{skill.metric}</span>
-              </span>
-            </motion.button>
+              <span className="case-entry-metric">{skill.metric}</span>
+              <span className="entry-arrow" aria-hidden="true">↗</span>
+            </button>
           ))}
         </div>
-        <div className="mt-12 rounded-3xl border border-black/10 bg-[#fafaf8] p-6 sm:p-9">
-          <h3 className="text-lg font-semibold tracking-tight">Tools and technology</h3>
-          <div className="mt-5 grid gap-6 md:grid-cols-2">
-            {[
-              { title: "Professional tools", tools: ["Salesforce", "Zoho Bigin", "Meta Ads", "Google Ads", "GA4", "Excel", "Google Sheets", "Runo"] },
-              { title: "AI-assisted personal projects", tools: ["Next.js", "React", "TypeScript", "Python", "Meta Graph API", "GitHub", "Vercel"] },
-            ].map(group => (
-              <div key={group.title}>
-                <p className="mb-3 text-sm font-medium text-black/65">{group.title}</p>
-                <div className="flex flex-wrap gap-2">
-                  {group.tools.map(tool => <span key={tool} className="rounded-full border border-black/10 bg-white px-3 py-2 text-xs text-black/75">{tool}</span>)}
-                </div>
-              </div>
-            ))}
+        <div className="tools-index">
+          <h3>Tools and technology</h3>
+          <div>
+            <p className="section-eyebrow">Professional tools</p>
+            <p>Salesforce, Zoho Bigin, Meta Ads, Google Ads, GA4, Excel, Google Sheets, Runo.</p>
+          </div>
+          <div>
+            <p className="section-eyebrow">AI-assisted personal projects</p>
+            <p>Next.js, React, TypeScript, Python, Meta Graph API, GitHub, Vercel.</p>
           </div>
         </div>
       </div>
-
       <AnimatePresence>
-        {activeId && (
-          <CaseStudyModal
-            skill={SKILLS_DATA.find((item) => item.id === activeId) ?? SKILLS_DATA[0]}
-            onClose={() => setActiveId(null)}
-            onSelect={(id) => setActiveId(id)}
-          />
-        )}
+        {activeId && <CaseStudyModal skill={SKILLS_DATA.find(item => item.id === activeId) ?? SKILLS_DATA[0]} onClose={() => setActiveId(null)} onSelect={setActiveId} />}
       </AnimatePresence>
     </section>
   );
@@ -334,10 +287,10 @@ function CaseStudyModal({ skill, onClose, onSelect }: { skill: SkillItem; onClos
       }}
     >
       <motion.article
-        initial={{ opacity: 0, scale: 0.92, y: 24 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.94, y: 18 }}
-        transition={{ type: "spring", stiffness: 260, damping: 26 }}
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: 8 }}
+        transition={{ duration: 0.18 }}
         role="dialog"
         aria-modal="true"
         aria-labelledby="case-study-title"
@@ -352,7 +305,7 @@ function CaseStudyModal({ skill, onClose, onSelect }: { skill: SkillItem; onClos
       >
         <div className="case-modal-bar">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="case-dot" style={{ background: skill.color }} />
+            <span className="case-dot"  />
             <span className="min-w-0 break-words">Case study / {skill.caseStudyLabel}</span>
           </div>
           <button ref={closeRef} type="button" onClick={onClose} className="case-close" aria-label="Close case study">×</button>
@@ -367,7 +320,7 @@ function CaseStudyModal({ skill, onClose, onSelect }: { skill: SkillItem; onClos
                 onClick={() => onSelect(item.id)}
                 aria-pressed={item.id === skill.id}
                 className={`case-tab ${item.id === skill.id ? "case-tab-active" : ""}`}
-                style={item.id === skill.id ? { borderColor: item.color, color: item.color } : undefined}
+                
               >
                 {item.title}
               </button>
@@ -377,7 +330,7 @@ function CaseStudyModal({ skill, onClose, onSelect }: { skill: SkillItem; onClos
 
         <div className="px-5 py-7 sm:px-8 sm:py-9 md:px-12 md:py-12">
           <div className="max-w-3xl">
-            <p className="case-eyebrow" style={{ color: skill.color }}>{study.eyebrow}</p>
+            <p className="case-eyebrow" >{study.eyebrow}</p>
             <h3 id="case-study-title" className="case-title">{study.title}</h3>
             <p className="case-summary">{study.summary}</p>
             <p className="case-summary mt-4 text-black/55"><span className="font-semibold text-black/70">Problem: </span>{study.problem}</p>
@@ -395,7 +348,7 @@ function CaseStudyModal({ skill, onClose, onSelect }: { skill: SkillItem; onClos
               <div className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2">
                 {study.outcomes.map((outcome) => (
                   <div key={outcome.label}>
-                    <p className="case-outcome" style={{ color: skill.color }}>{outcome.value}</p>
+                    <p className="case-outcome" >{outcome.value}</p>
                     <p className="case-outcome-label">{outcome.label}</p>
                   </div>
                 ))}

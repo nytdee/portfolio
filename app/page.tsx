@@ -5,58 +5,46 @@ import FlipCardGrid from "./components/FlipCardGrid";
 import SkillsSection from "./components/SkillsSection";
 import About from "./components/About";
 import Footer from "./components/Footer";
-import Image from "next/image";
+
+const metrics = [
+  { value: "₹20L+", label: "Monthly ad spend managed", context: "Meta and Google Ads", href: "#work-experience" },
+  { value: "20% to 37%", label: "Lead-to-paid conversion", context: "Yuvrit Ayurveda", href: "#skills-section" },
+  { value: "$30K+", label: "Individual B2B revenue", context: "Fresh Prints, eight months", href: "#work-experience" },
+  { value: "3h to 15m", label: "Weekly reporting effort", context: "API-fed reporting dashboard", href: "#projects" },
+  { value: "40.7%", label: "Reduction in Google Ads CPC", context: "₹22.21 to ₹13.18", href: "#skills-section" },
+  { value: "42.4%", label: "Reduction in Meta Ads CPC", context: "₹9.50 to ₹5.47", href: "#skills-section" },
+];
 
 export default function Home() {
   return (
-    <main id="home-page" className="relative">
+    <>
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <Navbar />
-
-      {/* ═══ Hero Section ═══ */}
-      <section id="hero-section" className="hero-section relative isolate w-full overflow-hidden">
-        <Image
-          src="/sequence/frame_00.gif"
-          alt=""
-          fill
-          className="object-cover"
-          priority
-          unoptimized
-        />
-        <div className="hero-shade absolute inset-0" />
+      <main id="main-content">
         <Overlay />
-      </section>
-
-      <section id="impact" aria-labelledby="impact-heading" className="bg-white py-20 sm:py-28">
-        <div className="section-shell">
-          <p className="section-eyebrow text-center">Commercial impact</p>
-          <h2 id="impact-heading" className="section-title text-center mb-8">The numbers behind the work.</h2>
-          <div className="grid grid-cols-1 gap-4 min-[380px]:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-            {[
-              { value: "₹20L+", label: "Monthly ad spend managed", href: "#work-experience" },
-              { value: "20% → 37%", label: "Lead-to-paid conversion", href: "#skills-section" },
-              { value: "$30K+", label: "Individual B2B revenue", href: "#work-experience" },
-              { value: "3 hrs → 15 min", label: "Weekly reporting effort", href: "#projects" },
-              { value: "−40.7%", label: "Google Ads CPC", href: "#skills-section" },
-              { value: "−42.4%", label: "Meta Ads CPC", href: "#skills-section" },
-            ].map((stat) => (
-              <a key={stat.label} href={stat.href} className="impact-card group">
-                <p className="impact-value">{stat.value}</p>
-                <p className="mt-3 text-sm leading-relaxed text-black/70">{stat.label} <span aria-hidden="true" className="text-[#8f6b2f]">↗</span></p>
-              </a>
-            ))}
+        <section id="impact" className="editorial-section impact-section" aria-labelledby="impact-heading">
+          <div className="section-shell">
+            <div className="section-heading">
+              <p className="section-eyebrow">01 / Results</p>
+              <h2 id="impact-heading">A record of execution.</h2>
+            </div>
+            <div className="metrics-index">
+              {metrics.map(stat => (
+                <a className="metric-item" key={stat.label} href={stat.href}>
+                  <span className="metric-value">{stat.value}</span>
+                  <span className="metric-label">{stat.label}</span>
+                  <span className="metric-context">{stat.context}</span>
+                </a>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
-
-      <FlipCardGrid />
-      <SkillsSection />
-      <ProjectsSection />
-
-      {/* ═══ About ═══ */}
-      <About />
-
-      {/* ═══ Footer / Contact ═══ */}
+        </section>
+        <FlipCardGrid />
+        <SkillsSection />
+        <ProjectsSection />
+        <About />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

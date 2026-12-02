@@ -1,8 +1,3 @@
-"use client";
-
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
-
 const experiences = [
   {
     company: "Yuvrit Ayurveda",
@@ -56,52 +51,27 @@ const experiences = [
 ];
 
 export default function FlipCardGrid() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const isInView = useInView(sectionRef, { once: true, margin: "-80px" });
-
   return (
-    <section ref={sectionRef} id="work-experience" className="relative w-full bg-[#f7f7f5] py-24 sm:py-28 md:py-32">
+    <section id="work-experience" className="editorial-section">
       <div className="section-shell">
-        <motion.header
-          initial={{ opacity: 0, y: 24 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
-          className="mx-auto mb-12 max-w-3xl text-center sm:mb-14"
-        >
-          <p className="section-eyebrow">Experience</p>
-          <h2 className="section-title">Where I&apos;ve done the work.</h2>
-          <p className="section-lead">
-            My experience spans growth, revenue operations, B2B sales and cross-functional business execution.
-          </p>
-        </motion.header>
-
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-7">
+        <div className="section-heading">
+          <p className="section-eyebrow">02 / Experience</p>
+          <h2>Where I&apos;ve done the work.</h2>
+        </div>
+        <div className="experience-index">
           {experiences.map((experience, index) => (
-            <motion.article
-              key={experience.company}
-              initial={{ opacity: 0, y: 24 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.55, delay: index * 0.07 }}
-              className="experience-card"
-              style={{ "--experience-color": experience.color } as React.CSSProperties}
-            >
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <p className="experience-role">{experience.role}</p>
-                  <h3 className="experience-company">{experience.company}</h3>
-                </div>
-                <span className="experience-date">{experience.dates}</span>
+            <article key={experience.company} className="experience-entry">
+              <div className="experience-meta">
+                <span className="entry-number">0{index + 1}</span>
+                <p className="experience-date">{experience.dates}</p>
+                <h3>{experience.company}</h3>
+                <p className="experience-role">{experience.role}</p>
               </div>
-
-              <ul className="experience-list">
-                {experience.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
-              </ul>
-
-              <div className="experience-metric">
-                <span className="experience-dot" />
-                {experience.metric}
+              <div className="experience-detail">
+                <ul>{experience.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul>
+                <p className="entry-result">{experience.metric}</p>
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
       </div>

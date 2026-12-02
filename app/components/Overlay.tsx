@@ -1,58 +1,33 @@
-"use client";
-
-import { motion } from "framer-motion";
+const resume = "https://docs.google.com/document/d/1O53K6AgyMrb01X0Pc5wThLpfcH0EFHEUyeifXSQBc0k/edit?usp=sharing";
 
 export default function Overlay() {
   return (
-    <div className="hero-copy relative z-10 mx-auto flex w-full flex-col items-start justify-center text-left">
-      <motion.p
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.3, duration: 0.8 }}
-        className="hero-kicker text-white/80"
-        style={{ fontFamily: "var(--font-display)" }}
-      >
-        Growth · Go-to-market · Revenue operations
-      </motion.p>
-      <motion.h1
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.5, duration: 0.9 }}
-        className="hero-title font-bold"
-        style={{ fontFamily: "var(--font-display)" }}
-      >
-        <span className="text-white/95">I turn business problems</span>
-        {" "}
-        <span className="text-gradient-accent">into measurable outcomes.</span>
-      </motion.h1>
-      <motion.p
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.7, duration: 0.8 }}
-        className="mt-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg md:text-xl"
-        style={{ fontFamily: "var(--font-sans)" }}
-      >
-        I build systems, solve commercial bottlenecks and turn strategy into execution across growth, sales and operations.
-      </motion.p>
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.9, duration: 0.8 }}
-        className="pointer-events-auto mt-9 flex flex-wrap items-start gap-3"
-      >
-        <a
-          href="#work-experience"
-          className="inline-flex items-center justify-center rounded-full bg-white px-5 py-3.5 text-sm font-semibold sm:px-7 text-black transition-colors hover:bg-white/80"
-        >
-          Explore my work
-        </a>
-        <a
-          href="#contact-section"
-          className="inline-flex items-center justify-center rounded-full border border-white/30 px-5 py-3.5 text-sm font-semibold sm:px-7 text-white transition-colors hover:border-white/70 hover:text-white"
-        >
-          Get in touch
-        </a>
-      </motion.div>
-    </div>
+    <section id="hero-section" className="hero-editorial">
+      <div className="section-shell">
+        <div className="hero-topline"><span>Independent portfolio / 2026</span><span>Based in India</span></div>
+        <div className="hero-layout">
+          <div>
+            <p className="hero-intro">Hi, I&apos;m Deepanshu.</p>
+            <h1>I turn business problems into <em>measurable outcomes.</em></h1>
+            <p className="hero-description">I work across growth, sales and operations, building systems that make businesses easier to run and harder problems easier to solve.</p>
+            <div className="hero-actions">
+              <a className="primary-link" href="#work-experience">Explore my work <span aria-hidden="true">↓</span></a>
+              <a className="text-link" href={resume} target="_blank" rel="noopener noreferrer">View resume <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <aside className="hero-aside" aria-label="Areas of work">
+            <p className="section-eyebrow">Areas of work</p>
+            <ol>
+              <li><span>01</span> Founder&apos;s Office</li>
+              <li><span>02</span> Go-to-market</li>
+              <li><span>03</span> Revenue operations</li>
+              <li><span>04</span> Growth & strategy</li>
+            </ol>
+            <p className="availability"><span aria-hidden="true" /> Open to new opportunities</p>
+          </aside>
+        </div>
+        <div className="hero-bottomline"><span>Strategy / Systems / Execution</span><a href="#impact">Selected outcomes <span aria-hidden="true">↓</span></a></div>
+      </div>
+    </section>
   );
 }
