@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const links = [
   { label: "Experience", href: "#work-experience" },
@@ -17,10 +17,18 @@ const links = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
 
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 72);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
   return (
-    <header className="site-header" onKeyDown={(event) => {
+    <header className="site-header" data-glass={scrolled || open} onKeyDown={(event) => {
       if (event.key === "Escape" && open) {
         setOpen(false);
         toggle.current?.focus();
