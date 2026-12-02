@@ -10,13 +10,14 @@ const experiences = [
     dates: "Oct 2025 – Aug 2026",
     color: "#b58b3d",
     bullets: [
-      "Refined Meta and Google Ads targeting, messaging, creatives and placements; CPC moved from ₹22.21 to ₹13.18 on Google and from ₹9.50 to ₹5.47 on Meta across comparable quarterly periods.",
-      "Improved lead-to-paid-sale conversion from 20% to 37% as part of a wider acquisition and sales-process improvement effort; the exact measurement periods should be documented in the case study.",
-      "Started an Excel-based lead tracker and developed the process into CRM workflows covering lead stage, status, clinic preference, follow-up dates and reasons for lost leads; four sales representatives used the process.",
-      "Built a custom, API-fed Meta Ads dashboard to compare performance across weeks and surface underperforming ads, reducing weekly reporting effort from three hours to 15 minutes.",
-      "Worked on offline marketing and residential-society health camps across 20+ activations. Add attendance, lead, booking or revenue results only where records support them."
+      "Managed ₹20L+ in monthly advertising expenditure across Meta and Google Ads, refining targeting, messaging and creative.",
+      "Improved lead-to-paid conversion from 20% to 37% through acquisition improvements, OTP qualification and structured sales follow-ups.",
+      "Reduced Google Ads CPC from ₹22.21 to ₹13.18 and Meta Ads CPC from ₹9.50 to ₹5.47.",
+      "Designed Zoho Bigin CRM fields, lifecycle stages, routing and follow-up workflows for a four-person sales team.",
+      "Built an API-fed Meta Ads dashboard, reducing weekly reporting effort from three hours to 15 minutes.",
+      "Coordinated residential-society health camps, clinic operations and customer escalations across teams.",
     ],
-    metric: "CPC −40.7% Google · −42.4% Meta · Lead-to-sale 20% → 37% · Reporting 3h → 15m · 20+ offline camps",
+    metric: "₹20L+ monthly spend · 20% → 37% lead-to-paid conversion",
   },
   {
     company: "Fresh Prints",
@@ -24,12 +25,12 @@ const experiences = [
     dates: "Jan 2025 – Oct 2025",
     color: "#4f91aa",
     bullets: [
-      "Generated $30K+ in individual revenue over eight months.",
-      "Reported 140% quota attainment during a ramp-up period when targets varied.",
-      "Managed client requirements and delivery stakeholders, keeping clients updated when timelines or orders changed.",
-      "Maintained a reported 95% on-time delivery rate."
+      "Generated $30K+ in individual B2B revenue over eight months.",
+      "Worked with accounts including Harvard Business School, Columbia University, Amazon and Smirnoff.",
+      "Managed outbound prospecting through calls, emails and direct outreach; tracked opportunities in Salesforce.",
+      "Owned client requirements, quotations, follow-ups and coordination with delivery stakeholders.",
     ],
-    metric: "$30K+ revenue · 140% quota · 95% on-time delivery",
+    metric: "$30K+ individual B2B revenue · Salesforce",
   },
   {
     company: "Veza",
@@ -37,7 +38,7 @@ const experiences = [
     dates: "Sep 2024 – Dec 2024",
     color: "#b65d86",
     bullets: [
-      "Worked on campaign strategy and marketing execution. The current portfolio reports a 60% campaign conversion result; define the conversion event, denominator, campaign and measurement period before featuring as a headline metric."
+      "Worked across campaign strategy, audience research, brand communication and marketing execution.",
     ],
     metric: "Campaign strategy & execution",
   },
@@ -47,10 +48,10 @@ const experiences = [
     dates: "Jan 2024 – Jun 2024",
     color: "#5d9b55",
     bullets: [
-      "Ran awareness campaigns and used a survey form to collect audience concerns and market-research feedback.",
-      "Reported a 78% awareness lift in survey-based measurement and identified three potential audience segments. Add the survey baseline, sample size and methodology to the case study before treating the figures as fully substantiated."
+      "Co-founded an early-stage D2C venture, working on market validation, customer discovery and brand positioning.",
+      "Ran awareness campaigns and used survey feedback to explore potential customer segments.",
     ],
-    metric: "78% survey-reported awareness lift* · 3 audience segments",
+    metric: "Zero-to-one execution · Customer discovery",
   },
 ];
 
@@ -70,7 +71,7 @@ export default function FlipCardGrid() {
           <p className="section-eyebrow">Experience</p>
           <h2 className="section-title">Where I&apos;ve done the work.</h2>
           <p className="section-lead">
-            A compact view of the roles behind the systems, campaigns, sales and positioning shown above.
+            Commercial ownership, cross-functional execution and the outcomes behind my work.
           </p>
         </motion.header>
 
