@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView } from "framer-motion";
-import Image from "next/image";
 
 const BRAND_COLORS = {
   yuvrit: "#b58b3d",
@@ -46,11 +45,11 @@ export const SKILLS_DATA: SkillItem[] = [
   },
   {
     id: "crm-lead-management",
-    title: "CRM & Lead Management",
+    title: "Revenue Operations & CRM",
     category: "Sales Infrastructure",
     shortDesc: "Created a structured lead-management process, starting in Excel and evolving into Zoho Bigin CRM workflows.",
     tools: ["Zoho Bigin CRM", "Lead lifecycle and stage design", "Lead routing and assignment", "Forms and OTP verification", "Lead-status and lost-reason tracking", "Follow-up cadence", "Data capture and workflow configuration", "Runo call tracking coordination"],
-    metric: "Structured tracking for 4 reps · ~100–300 leads/mo",
+    metric: "CRM workflows for 4 sales reps",
     color: BRAND_COLORS.crm,
     caseStudyId: "yuvrit-crm-lead-management",
     caseStudyLabel: "Yuvrit · CRM Process",
@@ -60,7 +59,7 @@ export const SKILLS_DATA: SkillItem[] = [
     title: "Analytics & Reporting",
     category: "Performance Visibility",
     shortDesc: "Built a custom API-fed Meta Ads performance dashboard for multi-week comparisons without manual compilation.",
-    tools: ["Advanced Excel", "Google Sheets", "Power BI", "Looker Studio", "GA4", "Custom web dashboards", "Campaign and funnel KPI reporting", "Week-on-week performance comparisons", "Data quality and reporting workflows"],
+    tools: ["Advanced Excel", "Google Sheets", "GA4", "Custom web dashboards", "Campaign and funnel KPI reporting", "Week-on-week performance comparisons", "Data quality and reporting workflows"],
     metric: "Weekly reporting 3 hours → 15 minutes",
     color: BRAND_COLORS.analytics,
     caseStudyId: "yuvrit-ads-dashboard",
@@ -71,8 +70,8 @@ export const SKILLS_DATA: SkillItem[] = [
     title: "B2B Sales & Account Management",
     category: "Revenue & Client Execution",
     shortDesc: "Managed B2B opportunities and customer accounts from qualification and follow-up through to delivery.",
-    tools: ["Lead qualification", "Opportunity prioritisation", "Pipeline management", "Client relationship management", "Requirement discovery", "Stakeholder coordination", "Order and delivery coordination", "Client expectation management"],
-    metric: "$30K+ revenue · 140% quota · 95% on-time",
+    tools: ["Salesforce", "Outbound prospecting", "Lead qualification", "Opportunity prioritisation", "Pipeline management", "Client relationship management", "Requirement discovery", "Stakeholder coordination", "Order and delivery coordination", "Client expectation management"],
+    metric: "$30K+ individual B2B revenue",
     color: BRAND_COLORS.freshPrints,
     caseStudyId: "fresh-prints-account-management",
     caseStudyLabel: "Fresh Prints · B2B Revenue",
@@ -83,18 +82,18 @@ export const SKILLS_DATA: SkillItem[] = [
     category: "Brand & Customer Discovery",
     shortDesc: "Ran brand-awareness campaigns and survey-based market research to identify potential audience segments.",
     tools: ["Product and service messaging", "Premium positioning", "Creative direction", "Customer discovery", "Competitor research", "Audience segmentation", "Survey-based market research", "Brand-awareness campaigns"],
-    metric: "78% survey-reported awareness lift* · 3 segments",
+    metric: "Customer discovery · Market validation",
     color: BRAND_COLORS.ozdec,
     caseStudyId: "ozdec-awareness-and-segmentation",
     caseStudyLabel: "Ozdec · Awareness & Segments",
   },
   {
     id: "offline-crossfunctional",
-    title: "Offline Campaigns & Cross-Functional Execution",
+    title: "Founder’s Office & Business Operations",
     category: "On-ground Marketing & Operations",
-    shortDesc: "Worked on offline brand-awareness and customer-acquisition activities through residential-society health camps.",
+    shortDesc: "Coordinated offline acquisition, clinic operations and customer escalations alongside growth and sales initiatives.",
     tools: ["Residential-society activations", "Health-camp coordination", "Offline campaign execution", "Founder and stakeholder coordination", "Cross-functional project follow-through"],
-    metric: "20+ residential-society health camps",
+    metric: "Residential-society health camps",
     color: BRAND_COLORS.offline,
     caseStudyId: "yuvrit-offline-activations",
     caseStudyLabel: "Yuvrit · Offline Activations",
@@ -108,9 +107,6 @@ type CaseStudy = {
   problem: string;
   bullets: string[];
   outcomes: { value: string; label: string }[];
-  evidence: string[];
-  caveats: string[];
-  images?: { src: string; label: string }[];
 };
 
 function getCaseStudy(skill: SkillItem) {
@@ -135,15 +131,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
       { value: "−40.7%", label: "Google Ads CPC (₹22.21 → ₹13.18)" },
       { value: "−42.4%", label: "Meta Ads CPC (₹9.50 → ₹5.47)" },
       { value: "20% → 37%", label: "Reported lead-to-paid-sale conversion" },
-      { value: "~25% filtered", label: "Leads filtered at OTP verification stage" },
-    ],
-    evidence: ["Meta and Google Ads reports", "Lead form and qualification flow", "Sales/conversion reports if available"],
-    caveats: ["Add the exact quarters and denominator for the 20% and 37% lead-to-sale figures.", "Use the 25–30% CAC result only with its calculation period and definition.", "The monthly lead figures are approximate."],
-    images: [
-      { src: "/case-studies/GAds- Jan- Mar.png", label: "Google Ads January- March" },
-      { src: "/case-studies/GAds- Apr- Jun.png", label: "Google Ads April- June" },
-      { src: "/case-studies/Meta Report Jan- Mar.png", label: "Meta Ads January- March" },
-      { src: "/case-studies/Meta Report Apr- Jun.png", label: "Meta Ads April- June" },
+      { value: "₹20L+", label: "Monthly advertising spend managed" },
     ],
   },
   "yuvrit-crm-lead-management": {
@@ -161,16 +149,8 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
       "Created requirements and acceptance criteria, performed UAT, documented defects, validated fixes and secured stakeholder sign-off.",
     ],
     outcomes: [
-      { value: "100–300/mo", label: "Leads under structured pipeline view" },
+      { value: "Zoho Bigin", label: "Shared lead lifecycle" },
       { value: "4 reps", label: "Sales team on the shared process" },
-    ],
-    evidence: ["Sanitized Excel tracker", "BRD and process map", "CRM screenshots", "UAT scenarios and workflow documentation"],
-    caveats: ["Do not claim a numeric reduction in missed leads unless a before/after comparison exists."],
-    images: [
-      { src: "/case-studies/crm-leads.png", label: "Leads pipeline & qualification" },
-      { src: "/case-studies/crm-bookings.png", label: "Consultation bookings & handoff" },
-      { src: "/case-studies/crm-post-consultation.png", label: "Post-consultation pipeline" },
-      { src: "/case-studies/crm-cancellation.png", label: "Cancellation flow" },
     ],
   },
   "ozdec-awareness-and-segmentation": {
@@ -183,14 +163,11 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     bullets: [
       "Ran Meta awareness campaigns.",
       "Used a survey form to collect audience concerns and market-research feedback.",
-      "Used the research to identify three potential audience segments.",
+      "Used the research to explore audience segments and refine positioning.",
     ],
     outcomes: [
-      { value: "78%*", label: "Survey-reported brand awareness lift" },
-      { value: "3", label: "Potential audience segments identified" },
+      { value: "0 → 1", label: "Early-stage brand and audience research" },
     ],
-    evidence: ["Campaign report", "Survey instrument/results", "Segment notes or research synthesis"],
-    caveats: ["Add survey sample size, baseline, question wording and measurement period before presenting the 78% figure as a fully verified result."],
   },
   "fresh-prints-account-management": {
     eyebrow: "Fresh Prints · B2B Sales & Account Management · Jan – Oct 2025",
@@ -200,17 +177,14 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     problem:
       "Success required converting opportunities while keeping customer requirements, internal stakeholders and delivery commitments aligned.",
     bullets: [
-      "Managed the pipeline from lead qualification and opportunity prioritisation through follow-up and closure.",
+      "Prospected through calls, emails and direct outreach; managed the pipeline in Salesforce from qualification to closure.",
       "Coordinated customer requirements and order execution across stakeholders.",
       "Kept customers informed about progress and delays and worked to preserve delivery expectations.",
     ],
     outcomes: [
       { value: "$30K+", label: "Individual revenue over eight months" },
-      { value: "140%", label: "Reported quota attainment" },
-      { value: "95%", label: "Reported on-time delivery rate" },
+      { value: "Salesforce", label: "Opportunity management" },
     ],
-    evidence: ["Sales pipeline/revenue records", "Quota reporting", "Order and delivery records where available"],
-    caveats: ["Use the official job title consistently across the website and all resume versions.", "Clarify the quota period if you plan to describe 140% attainment in detail."],
   },
   "yuvrit-ads-dashboard": {
     eyebrow: "Yuvrit Ayurveda · Analytics & Reporting",
@@ -227,20 +201,6 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     outcomes: [
       { value: "3 hrs → 15 min", label: "Weekly reporting effort (91.7%)" },
     ],
-    evidence: ["Dashboard screenshots", "Reporting workflow comparison", "Source reports/data where available"],
-    caveats: ["Do not name a tool or claim a direct API integration implementation detail unless it is accurate and interview-defensible."],
-    images: [
-      {
-        src: "/case-studies/Meta Ads Dash 1.png",
-        label: "Automated reporting dashboard",
-      },  {
-        src: "/case-studies/Meta Ads Dash 2.png",
-        label: "Automated reporting dashboard",
-      },  {
-        src: "/case-studies/Meta Ads Dash 3.png",
-        label: "Automated reporting dashboard",
-      },
-    ],
   },
   "yuvrit-offline-activations": {
     eyebrow: "Yuvrit Ayurveda · Offline Campaigns & Cross-Functional Execution",
@@ -250,14 +210,12 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     problem:
       "The clinic needed local, on-ground touchpoints in addition to digital acquisition.",
     bullets: [
-      "Worked on execution of health-camp activations across more than 20 residential-society events.",
+      "Supported residential-society health camps and local acquisition activities.",
       "Coordinated this work alongside digital marketing and the broader clinic growth effort.",
     ],
     outcomes: [
-      { value: "20+", label: "Offline camp activations supported" },
+      { value: "Offline", label: "Local acquisition channel" },
     ],
-    evidence: ["Campaign briefs/creatives", "Event records", "Registration or camp reports if available"],
-    caveats: ["Add attendance, leads, bookings, revenue or cost only if you can substantiate them."],
   },
 };
 
@@ -292,10 +250,10 @@ export default function SkillsSection() {
           transition={{ duration: 0.7 }}
           className="mx-auto mb-12 max-w-3xl text-center sm:mb-14"
         >
-          <p className="section-eyebrow">Skill Set & Capabilities</p>
-          <h2 className="section-title">Skills I actually use.</h2>
+          <p className="section-eyebrow">Capabilities & Case Studies</p>
+          <h2 className="section-title">How I solve business problems.</h2>
           <p className="section-lead">
-            Each skill is tied to real work, measurable outcomes, and a case study. Click a placard to zoom in.
+            Explore the problems, decisions, actions and outcomes behind my work. Select any capability to open its case study.
           </p>
         </motion.header>
 
@@ -345,6 +303,8 @@ export default function SkillsSection() {
 
 function CaseStudyModal({ skill, onClose, onSelect }: { skill: SkillItem; onClose: () => void; onSelect: (id: string) => void }) {
   const study = getCaseStudy(skill);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => { const previous = document.activeElement as HTMLElement | null; closeRef.current?.focus(); return () => previous?.focus(); }, []);
 
   return (
     <motion.div
@@ -362,6 +322,16 @@ function CaseStudyModal({ skill, onClose, onSelect }: { skill: SkillItem; onClos
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.94, y: 18 }}
         transition={{ type: "spring", stiffness: 260, damping: 26 }}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="case-study-title"
+        onKeyDown={(event) => {
+          if (event.key !== "Tab") return;
+          const items = Array.from(event.currentTarget.querySelectorAll<HTMLElement>("button, a[href], [tabindex=\"0\"]"));
+          const first = items[0], last = items[items.length - 1];
+          if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+          else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+        }}
         className="case-modal mx-auto my-4 max-w-5xl overflow-hidden sm:my-8"
       >
         <div className="case-modal-bar">
@@ -369,7 +339,7 @@ function CaseStudyModal({ skill, onClose, onSelect }: { skill: SkillItem; onClos
             <span className="case-dot" style={{ background: skill.color }} />
             <span className="truncate">Case study / {skill.caseStudyLabel}</span>
           </div>
-          <button type="button" onClick={onClose} className="case-close" aria-label="Close case study">×</button>
+          <button ref={closeRef} type="button" onClick={onClose} className="case-close" aria-label="Close case study">×</button>
         </div>
 
         <div className="border-b border-black/10 px-5 py-3 sm:px-8">
@@ -379,6 +349,7 @@ function CaseStudyModal({ skill, onClose, onSelect }: { skill: SkillItem; onClos
                 key={item.id}
                 type="button"
                 onClick={() => onSelect(item.id)}
+                aria-pressed={item.id === skill.id}
                 className={`case-tab ${item.id === skill.id ? "case-tab-active" : ""}`}
                 style={item.id === skill.id ? { borderColor: item.color, color: item.color } : undefined}
               >
@@ -391,7 +362,7 @@ function CaseStudyModal({ skill, onClose, onSelect }: { skill: SkillItem; onClos
         <div className="px-5 py-7 sm:px-8 sm:py-9 md:px-12 md:py-12">
           <div className="max-w-3xl">
             <p className="case-eyebrow" style={{ color: skill.color }}>{study.eyebrow}</p>
-            <h3 className="case-title">{study.title}</h3>
+            <h3 id="case-study-title" className="case-title">{study.title}</h3>
             <p className="case-summary">{study.summary}</p>
             <p className="case-summary mt-4 text-black/55"><span className="font-semibold text-black/70">Problem: </span>{study.problem}</p>
           </div>
@@ -404,7 +375,7 @@ function CaseStudyModal({ skill, onClose, onSelect }: { skill: SkillItem; onClos
               </ul>
             </div>
             <div className="case-panel">
-              <p className="case-label">Verified impact</p>
+              <p className="case-label">Reported outcomes</p>
               <div className="grid grid-cols-2 gap-4">
                 {study.outcomes.map((outcome) => (
                   <div key={outcome.label}>
@@ -416,36 +387,7 @@ function CaseStudyModal({ skill, onClose, onSelect }: { skill: SkillItem; onClos
             </div>
           </div>
 
-          {study.images && study.images.length > 0 && (
-            <div className="mt-9">
-              <p className="case-label mb-4">Evidence / screenshots</p>
-              <div className="grid gap-5">
-                {study.images.map((image) => (
-                  <figure key={image.src} className="case-image-card">
-                    <div className="relative min-h-[220px] bg-[#f7f7f5] p-2 sm:min-h-[300px] sm:p-3">
-                      <Image src={image.src} alt={image.label} fill sizes="(max-width: 768px) 100vw, 900px" className="object-contain p-2 sm:p-3" />
-                    </div>
-                    <figcaption>{image.label}</figcaption>
-                  </figure>
-                ))}
-              </div>
-            </div>
-          )}
 
-          <div className="mt-9 grid gap-4 md:grid-cols-2">
-            <div className="case-panel">
-              <p className="case-label">Evidence available</p>
-              <ul className="case-list">
-                {study.evidence.map((item) => <li key={item}>{item}</li>)}
-              </ul>
-            </div>
-            <div className="case-panel">
-              <p className="case-label">Notes & caveats</p>
-              <ul className="case-list">
-                {study.caveats.map((item) => <li key={item}>{item}</li>)}
-              </ul>
-            </div>
-          </div>
         </div>
       </motion.article>
     </motion.div>

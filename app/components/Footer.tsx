@@ -16,16 +16,17 @@ export default function Footer() {
     <footer ref={ref} id="contact-section" className="border-t border-black/10 bg-[#f7f7f5]">
       <div className="section-shell py-20 sm:py-24 md:py-28">
         <motion.div initial={{ opacity: 0, y: 24 }} animate={isInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.7 }} className="text-center">
-          <p className="section-eyebrow">Get in Touch</p>
+          <p className="section-eyebrow">Open to opportunities</p>
           <h2 className="mx-auto mt-4 max-w-2xl text-4xl font-semibold tracking-tight text-black sm:text-5xl md:text-6xl">
-            Let&apos;s work <span className="text-[#b58b3d]">together.</span>
+            Let&apos;s build something that <span className="text-[#b58b3d]">moves the business forward.</span>
           </h2>
+          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-black/60">Exploring Founder&apos;s Office, GTM, revenue operations, business operations and strategic growth roles. Based in India · Open to relocation and remote work · Available immediately.</p>
           <a href="mailto:deepanshup133@gmail.com" className="mt-8 inline-flex items-center border-b border-black/20 pb-2 text-base text-black transition-colors hover:border-[#b58b3d] hover:text-[#8f6b2f]">
             deepanshup133@gmail.com ↗
           </a>
           <div className="mt-5">
             <a href="https://docs.google.com/document/d/1O53K6AgyMrb01X0Pc5wThLpfcH0EFHEUyeifXSQBc0k/edit?usp=sharing" target="_blank" rel="noopener noreferrer" className="text-xs font-medium uppercase tracking-[0.14em] text-black/45 hover:text-black">
-              View / Download Resume ↗
+              View Resume ↗
             </a>
           </div>
         </motion.div>

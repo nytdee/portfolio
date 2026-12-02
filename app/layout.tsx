@@ -15,9 +15,9 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Deepanshu Pandey — Growth, Revenue & Operations",
+  title: "Deepanshu Pandey — Growth, GTM, Revenue & Strategy",
   description:
-    "Portfolio of Deepanshu Pandey — a cross-functional operator working across paid acquisition, brand positioning, B2B revenue, CRM and reporting: finding where a process breaks, building a clearer way to run it, and measuring what changes.",
+    "Cross-functional business operator with experience across Founder’s Office, go-to-market, revenue operations, B2B sales, growth strategy and AI-assisted business systems.",
   keywords: [
     "growth",
     "revenue",
@@ -33,9 +33,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Deepanshu Pandey" }],
   openGraph: {
-    title: "Deepanshu Pandey — Growth, Revenue & Operations",
+    title: "Deepanshu Pandey — Growth, GTM, Revenue & Strategy",
     description:
-      "I turn messy business problems into better growth systems — across paid acquisition, CRM, reporting and B2B revenue.",
+      "I turn business problems into measurable outcomes across strategy, sales, growth and operations.",
     type: "website",
   },
 };

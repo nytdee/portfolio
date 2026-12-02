@@ -11,8 +11,9 @@ const projects = [
     image: "/projects/meta-ads-intelligence.png",
     color: "#5b4b7a",
     eyebrow: "Paid Media · Decision Intelligence",
+    status: "Live demo",
     description:
-      "A Meta Ads dashboard that surfaces underperforming campaigns, enforces budget guardrails (CPL ceiling, CTR floor), and breaks down lead sources — so spend stops going to ad fatigue and reporting takes minutes instead of hours.",
+      "A Meta Ads dashboard that surfaces underperforming campaigns, enforces budget guardrails (CPL ceiling, CTR floor), and breaks down lead sources — to help teams review spending and creative fatigue. The original workflow reduced weekly reporting from three hours to 15 minutes; the public demo uses sample data.",
     metric: "Budget guardrails · Lead-source attribution · Fatigue alerts",
   },
   {
@@ -21,6 +22,7 @@ const projects = [
     image: "/projects/executive-pulse.png",
     color: "#4b5563",
     eyebrow: "Leadership · Operating Layer",
+    status: "Prototype",
     description:
       "An executive decision-intelligence layer that consolidates what needs a leader's attention — decisions waiting, critical risks, blocked and at-risk items — so leadership acts on signal instead of noise.",
     metric: "Attention scoring · Risk tracking · Org pulse",
@@ -31,6 +33,7 @@ const projects = [
     image: "/projects/voc-radar.png",
     color: "#15803d",
     eyebrow: "Reviews · Voice of Customer",
+    status: "Prototype",
     description:
       "A review-intelligence tool that turns raw customer feedback into actionable insight — surfacing themes, sentiment, and discovery signals from voice-of-customer data with an AI analyst layer.",
     metric: "Sentiment analysis · Theme detection · Review discovery",
@@ -57,7 +60,7 @@ export default function ProjectsSection() {
           <p className="section-eyebrow">Selected Projects</p>
           <h2 className="section-title">Systems I&apos;ve built.</h2>
           <p className="section-lead">
-            Standalone products that solve a specific decision problem — from ad spend to leadership attention to customer feedback.
+            AI-assisted systems and prototypes built to solve specific business decisions — from ad spend to leadership attention and customer feedback.
           </p>
         </motion.header>
 
@@ -87,7 +90,7 @@ export default function ProjectsSection() {
                     className="w-1.5 h-1.5 rounded-full"
                     style={{ background: project.color }}
                   />
-                  Live
+                  {project.status}
                 </div>
               </div>
 
@@ -96,7 +99,7 @@ export default function ProjectsSection() {
                   {project.eyebrow}
                 </div>
                 <h3 className="text-xl sm:text-2xl font-bold tracking-tight leading-tight text-[#151515]">{project.title}</h3>
-                <p className="text-sm leading-relaxed text-[#555] line-clamp-4">
+                <p className="text-sm leading-relaxed text-[#555] ">
                   {project.description}
                 </p>
                 <div className="mt-auto pt-4 border-t border-black/[0.06] flex items-center justify-between">
@@ -104,7 +107,7 @@ export default function ProjectsSection() {
                     {project.metric}
                   </span>
                   <span className="text-[#b58b3d] text-[10px] font-bold tracking-wider">
-                    Open ↗
+                    Explore ↗
                   </span>
                 </div>
               </div>
