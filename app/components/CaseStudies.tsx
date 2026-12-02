@@ -68,7 +68,7 @@ export default function CaseStudies() {
                 <span className="case-result">{result}</span>
                 <span className="case-indicator" aria-hidden="true" />
               </summary>
-              <dl className="case-body">
+              <dl id={id + "-detail"} className="case-body">
                 <div><dt>Problem</dt><dd>{problem}</dd></div>
                 <div><dt>What I did</dt><dd>{action}</dd></div>
                 <div><dt>Outcome</dt><dd>{outcome}</dd></div>

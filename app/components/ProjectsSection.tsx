@@ -6,7 +6,7 @@ const projects = [
     url: "https://meta-dashboard-mu-drab.vercel.app/",
     image: "/projects/meta-ads-intelligence.png",
     status: "Live demo · sample data",
-    description: "Compare campaign performance by week, flag ads that are losing efficiency and spot where spend exceeds budget.",
+    description: "This demo uses sample data to compare campaigns week to week. The original reporting workflow went from three hours to 15 minutes.",
   },
   {
     title: "Executive Pulse",
@@ -33,7 +33,7 @@ export default function ProjectsSection() {
           {projects.map(({ title, url, image, status, description }) => (
             <article className="project-card" key={title}>
               <div className="project-image">
-                <Image src={image} alt="" fill sizes="(max-width: 740px) 100vw, (max-width: 999px) 50vw, 390px" />
+                <Image src={image} alt="" fill sizes={title === "Meta Ads Intelligence" ? "(max-width: 1400px) 90vw, 1300px" : "(max-width: 740px) 90vw, 44vw"} />
               </div>
               <div className="project-copy">
                 <p className="project-status">{status}</p>
